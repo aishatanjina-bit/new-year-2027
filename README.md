@@ -35,4 +35,4 @@ Optional settings in Vercel > Settings > Environment Variables: `ADMIN_TOKEN` (a
 
 ## Credits
 
-The skyline, envelope, album cover, paper and lanterns are original renders. The music is an original score played with the FluidR3 GM soundfont by Frank Wen (MIT licence). Fonts: Fraunces, Nunito, La Belle Aurore, Tiro Bangla and Galada (SIL Open Font License).
+The skyline, envelope, album cover, paper and lanterns are original renders. The music is an original score played with the FluidR3 GM soundfont by Frank Wen (MIT licence). Fonts: Fraunces, Nunito, and Tiro Bangla (SIL Open Font License).

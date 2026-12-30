@@ -3,7 +3,7 @@ import { Director } from './director.js';
 import { Foil } from './foil.js';
 import { Sound } from './audio.js';
 import { gift, clockOffset, online, track } from './net.js';
-import { TEXT, GIFT } from './content.js';
+import { TEXT, GIFT, ENDING } from './content.js';
 // the wish maker is fetched only when somebody wants it
 const maker = () => import('./gift.js'); let made = null;
 
@@ -96,6 +96,13 @@ async function grand(ctx) { // the big one
 let hinted = false; function hint() { if (hinted) return; hinted = true; const n = $('hint'); n.textContent = matchMedia('(pointer:coarse)').matches ? 'Tap the sky' : 'Click the sky'; n.classList.add('on'); setTimeout(() => n.classList.remove('on'), 5200); }
 async function entrance(ctx, text) { fresh(); S.mini = false; fx.show('off'); fx.lanterns(false); look('night', 1); const T = 5.6; entranceFlight(T); sound.to('intro', .6); sound.whoosh(); mode('high'); await ctx.wait(500); await say(ctx, text, 2500); look('city', 3); await ctx.wait(700); clear(); fx.launch({ type: 'chrys', x: -.55, size: .7, rise: .9, colors: ['champagne', 'gold'] }); fx.launch({ type: 'peony', x: .5, size: .65, delay: .3, rise: .9, colors: ['white', 'gold'] }); if (isNew()) fx.salvo(4); fx.look.wake = fx.cur.wake = 9; await ctx.wait(1500); }
 
+// the ending: once a wish is made and its page is closed, a thank you, a last firework and a quiet sky
+const goodbye = { name: 'goodbye', when: () => S.bye, async run(ctx) {
+  S.bye = false; fresh(); mode('high'); fx.show('off'); fx.lanterns(false); look('show', 2.4, { y: WIDE() ? .13 : .03, beam: 0 }); S.at = [.5, .4]; await ctx.wait(500); fx.lanterns(true);
+  await say(ctx, ENDING.thanks(made?.shared), 2500, [.5, .3]); clear(); fx.launch({ type: 'kamuro', x: 0, y: .62, size: 1.45, rise: 1.1, whistle: true, colors: ['white', 'gold'], free: true }); await ctx.wait(1200);
+  const n = lines([ENDING.bye(isNew()), 'sub'], [S.gift ? S.gift.to : S.name, 'gold big2']), by = el('p', 'by fade', ENDING.by), r = el('div', 'row fade'), w = el('div', 'end'); r.append(btn('Send a Wish to Someone Else', () => open('gift', made?.shared), 'act quiet')); r.inert = true; w.append(n, by, r); stage.append(w); wake(n, [.5, .62]); tell(`${n.firstChild.textContent} ${n.lastChild.textContent}. ${ENDING.by}`); sound.sparkle();
+  await ctx.wait(1500); by.classList.add('on'); fx.launch({ type: 'chrys', x: -.7, y: .5, size: .7, colors: ['champagne', 'gold'], free: true }); fx.launch({ type: 'chrys', x: .72, y: .54, size: .7, delay: .3, colors: ['gold', 'ember'], free: true });
+  await ctx.wait(1600); r.inert = false; r.classList.add('on'); S.ended = true; } };
 const film = [
   { name: 'name', when: () => !S.name, async run(ctx) { // the film starts only once we know who it is for
       fresh(); fx.show('off'); look('night', 1.5); fx.look.wake = fx.cur.wake = -9; await ctx.wait(120);
@@ -121,6 +128,7 @@ const film = [
       fresh(); track.complete(); maker().catch(() => { }); mode('high'); fx.show('sustain'); fx.lanterns(true); look('show', 2, { y: WIDE() ? .13 : .03, beam: .5 }); fx.clearing = true; const n = lines(...TEXT.final.map(t => [t, 'late'])), w = el('div', 'end'), r = el('div', 'row fade'), note = el('p', 'note'); n.classList.add('triple'); note.setAttribute('role', 'status'); const go = btn('Send Someone a Little Happiness ❤️', () => { S.muted = true; musicOn(false); open('gift'); }); go.classList.add('beat'); r.append(go); r.inert = true; w.append(n, r, note); stage.append(w); tell(n.textContent);
       for (const s of n.children) { (w._w ||= []).push(fx.word(s, { src: [.5, .3] })); D.after(650, () => s.classList.add('on')); sound.sparkle(); fx.salvo(2); await ctx.wait(1500); }
       await ctx.wait(500); r.inert = false; r.classList.add('on'); S.ended = true; } },
+  goodbye,
 ];
 
 // ---- what someone sees when they open a gift ---------------------------------------------------------
@@ -140,9 +148,10 @@ const giftFilm = [
       tell(`A photo album for ${G().to}`); await ctx.wait(2300); album.open(); sound.sparkle(); await ctx.wait(2000); $('turn').classList.add('live'); const dwell = () => { const c = album.wide() ? [album.page, album.page + 1].map(i => G().photos[i]?.caption || '').join(' ') : G().photos[album.page].caption || ''; return 3300 + c.split(/\s+/).length * 220 + (album.wide() && album.page > 0 && album.page < G().photos.length - 1 ? 1600 : 0); };
       while (!S.closeBook) { await ctx.wait(100); if (quiet > 0) { quiet -= 100; continue; } moved += 100; if (moved > dwell() && album.waiting() && moved < 20000) continue; if (moved > dwell()) { if (album.last) break; album.step(1); } } S.keys = null; $('turn').hidden = true; album.close(); sound.paper(); await ctx.wait(900); fx.start(); book.classList.remove('on'); await ctx.wait(700); album.stop(); } },
   { name: 'gift-message', async run(ctx) {
-      fresh(); look('soft', 1.6); const L = $('letter'), m = $('msg'), s = $('sign'); m.textContent = G().message; s.replaceChildren(); put(s, GIFT.sign(G().from)); let z = 8.4; do { L.style.setProperty('--ink', z + 'cqw'); z -= .25; } while (z > 2.6 && m.offsetHeight + s.offsetHeight * 1.7 > $('sheet').clientHeight * .80); $('sheet').scrollTop = 0; L.classList.add('on'); sound.paper(); tell(`${G().message} With love, ${G().from}`); foil.burst(innerWidth / 2, innerHeight * .5, 40); await ctx.wait(reading(G().message)); L.classList.remove('on'); await ctx.wait(700); } },
+      fresh(); look('soft', 1.6); const L = $('letter'), m = $('msg'), s = $('sign'); m.textContent = G().message; s.replaceChildren(); put(s, GIFT.sign(G().from)); let z = 7.2; do { L.style.setProperty('--ink', z + 'cqw'); z -= .25; } while (z > 2.6 && m.offsetHeight + s.offsetHeight * 1.7 > $('sheet').clientHeight * .80); $('sheet').scrollTop = 0; L.classList.add('on'); sound.paper(); tell(`${G().message} With love, ${G().from}`); foil.burst(innerWidth / 2, innerHeight * .5, 40); await ctx.wait(reading(G().message)); L.classList.remove('on'); await ctx.wait(700); } },
   { name: 'fireworks', run: grand },
   { name: 'gift-final', async run(ctx) { fresh(); mode('high'); fx.show('sustain'); fx.clearing = true; look('show', 2, { y: WIDE() ? .13 : .03, beam: .4 }); fx.lanterns(true); const p = G().preview; const t = p ? 'That is what they will see.' : GIFT.back, n = lines([t]), r = el('div', 'row fade'), w = el('div', 'end'); w.append(n, r); stage.append(w); (w._w ||= []).push(fx.word(n, { src: [.5, .3] })); D.after(800, () => n.classList.add('on')); tell(t); sound.sparkle(); r.inert = true; await ctx.wait(1700); r.inert = false; if (p) r.append(btn('Back to my gift', leaveGift)); else r.append(btn(GIFT.again, () => { track.feature('gift_back'); open('gift'); })); requestAnimationFrame(() => r.classList.add('on')); S.ended = true; } },
+  goodbye,
 ];
 async function plainAlbum(ctx) { for (const p of G().photos.filter(p => p.image)) { const n = el('figure', 'fade'), i = document.createElement('canvas'); i.width = p.image.width; i.height = p.image.height; i.getContext('2d').drawImage(p.image, 0, 0); n.append(i); if (p.caption) n.append(el('figcaption', '', p.caption)); stage.append(n); requestAnimationFrame(() => n.classList.add('on')); tell(p.caption || 'Photo'); await ctx.wait(4200); clear(); await ctx.wait(700); } }
 // leaving a preview returns to wherever the maker was opened from
@@ -167,11 +176,11 @@ document.addEventListener('visibilitychange', () => sound.hush(document.hidden |
 
 // ---- panels: the film waits while one is open -----------------------------------------------------
 const dialogs = [...document.querySelectorAll('dialog')]; const closePanels = () => { for (const d of dialogs) if (d.open) d.close(); };
-async function open(id) {
+async function open(id, fresh) {
   closePanels(); D.hold('panel', true); if (id === 'gift' && !made) try { made = await maker(); made.setupGift({ preview, privacy: () => open('privacy'), party: () => { foil.cannons(140, 6); sound.sparkle(); sound.pop(); } }); } catch { made = null; D.hold('panel', false); tell('The wish page could not be loaded. Check your connection and try again.'); return; }
-  D.hold('panel', true); $(id).showModal(); $(id).scrollTop = 0; if (id === 'gift') { track.feature('gift_form'); const g = S.gift; made.openGift(g ? { from: g.to, parent: g.token || '' } : { from: S.name }); } else privacy();
+  D.hold('panel', true); $(id).showModal(); $(id).scrollTop = 0; if (id === 'gift') { track.feature('gift_form'); const g = S.gift; made.openGift(g ? { from: g.to, parent: g.token || '', fresh } : { from: S.name, fresh }); } else privacy();
 }
-for (const d of dialogs) { d.addEventListener('close', () => { if (!dialogs.some(x => x.open)) D.hold('panel', false); }); d.querySelector('.close').onclick = () => { d.close(); if (d.id === 'privacy') open('gift'); }; }
+for (const d of dialogs) { d.addEventListener('close', () => { if (dialogs.some(x => x.open)) return; D.hold('panel', false); const t = d.id === 'gift' && made?.sent(); if (t && t !== S.thanked) { S.thanked = t; S.bye = true; D.cur.goto('goodbye'); } }); d.querySelector('.close').onclick = () => { d.close(); if (d.id === 'privacy') open('gift'); }; }
 const preview = g => { closePanels(); S.outer = S.gift; S.gift = { ...g, preview: true }; fx.clear(); R.play(0); };
 function privacy() {
   const p = $('priv'), a = t => p.append(el('p', '', t)); p.replaceChildren(); a('Your name stays in this browser session and is gone when you close it.');

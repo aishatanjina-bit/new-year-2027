@@ -4,11 +4,9 @@
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces.woff2) format("woff2");font-weight:500 600;font-display:swap}
 @font-face{font-family:Fraunces;src:url(../fonts/fraunces-italic.woff2) format("woff2");font-weight:500 600;font-style:italic;font-display:swap}
 @font-face{font-family:Nunito;src:url(../fonts/nunito.woff2) format("woff2");font-weight:400 600;font-display:swap}
-@font-face{font-family:"La Belle Aurore";src:url(../fonts/la-belle-aurore.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+951-952,U+964-965,U+980-9FE,U+200C-200D,U+25CC}
-@font-face{font-family:Galada;src:url(../fonts/galada-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+951-952,U+964-965,U+980-9FE,U+200C-200D,U+25CC}
 :root{--black:#050203;--burgundy:#5a0f1c;--champagne:#f0d8a8;--gold:#dca855;--white:#fff6e8;--soft:rgba(255,246,232,.78);
-  --display:Fraunces,"Tiro Bangla",Georgia,serif;--text:Nunito,"Tiro Bangla","Segoe UI",sans-serif;--hand:"La Belle Aurore",Galada,"Snell Roundhand",cursive;
+  --display:Fraunces,"Tiro Bangla",Georgia,serif;--text:Nunito,"Tiro Bangla","Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,.7,.2,1);--pad:max(18px,env(safe-area-inset-left),env(safe-area-inset-right));--foil:linear-gradient(174deg,#fff6df 8%,#f3d9a0 34%,#c98f3f 60%,#fae6b8 86%)}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;background:var(--black);-webkit-text-size-adjust:100%}
@@ -78,8 +76,8 @@ textarea.field{max-width:none;resize:vertical;line-height:1.4;min-height:4.6em}
 #letter.on{visibility:visible;opacity:1;transition-delay:0s}
 #sheet{--w:min(90vw,calc((100dvh - 140px)*.735),680px);width:var(--w);aspect-ratio:900/1240;padding:calc(var(--w)*.09) calc(var(--w)*.10);background:url(../img/paper.webp) center/100% 100%;color:#34150f;container-type:inline-size;filter:drop-shadow(0 26px 36px rgba(0,0,0,.6));transform:translateY(12dvh) rotate(-3deg) scale(.9);transition:transform 1.2s var(--ease);overflow:hidden auto;scrollbar-width:none;display:grid;align-content:center}
 #letter.on #sheet{transform:rotate(-.8deg)}
-#msg{margin:0;font:400 var(--ink,6cqw)/1.42 var(--hand);white-space:pre-line;overflow-wrap:anywhere}
-#sign{margin:.9em 0 0;font:400 calc(var(--ink,6cqw)*1.05)/1.3 var(--hand);text-align:right;overflow-wrap:anywhere}
+#msg{margin:0;font:500 var(--ink,6cqw)/1.46 var(--display);font-variation-settings:"opsz" 20;white-space:pre-line;overflow-wrap:anywhere}
+#sign{margin:1em 0 0;font:italic 500 calc(var(--ink,6cqw)*1.05)/1.3 var(--display);text-align:right;overflow-wrap:anywhere}
 
 /* Countdown */
 #clock{display:grid;grid-template-columns:repeat(4,auto);gap:0 clamp(1rem,4.6vw,5rem);justify-content:center}
@@ -129,7 +127,7 @@ input[type=range]{width:min(70vw,18rem);height:44px;accent-color:var(--gold)}
 .main{font-size:clamp(1.3rem,1.1rem + .9vw,1.9rem)}
 progress{width:min(100%,24rem);height:4px;appearance:none;border:0;background:rgba(240,216,168,.2);margin-top:1em}progress::-webkit-progress-bar{background:rgba(240,216,168,.2)}progress::-webkit-progress-value{background:var(--gold);transition:width .3s}progress::-moz-progress-bar{background:var(--gold)}
 #g-ready{display:grid;justify-items:center;gap:.4em}.link{margin:1em 0 0;font-size:clamp(1.05rem,1rem + .4vw,1.35rem);overflow-wrap:anywhere;user-select:all;max-width:34rem}
-figure{margin:0;display:grid;justify-items:center;gap:.6em}figure canvas{max-width:86vw;max-height:62dvh;border:10px solid #fffaf0}figcaption{font:400 1.5rem/1.3 var(--hand)}
+figure{margin:0;display:grid;justify-items:center;gap:.6em}figure canvas{max-width:86vw;max-height:62dvh;border:10px solid #fffaf0}figcaption{font:500 1.3rem/1.35 var(--display)}
 /* The font shorthand resets these, so they come last: lining figures, sturdier hairlines */
 body,.note,.field,.act,.bar button,#mini,#where,#clock span{font-feature-settings:"lnum"}
 .say,.grand,#clock b,#final,dialog h2,#ink,#ink b,#hint,.wink{font-variation-settings:"opsz" 20;font-feature-settings:"lnum"}#clock b,#mini,#where{font-feature-settings:"lnum","tnum"}
@@ -150,3 +148,5 @@ body,.note,.field,.act,.bar button,#mini,#where,#clock span{font-feature-setting
 .undo{position:fixed;right:var(--pad);bottom:max(6px,env(safe-area-inset-bottom));min-height:44px;padding:0 6px;font-size:.88rem;color:var(--soft);z-index:2}
 /* The card greets the visitor by name */
 #ink span:not(.emo){white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;max-width:86%}#ink b:has(.emo){font-size:9.6cqw;white-space:nowrap}
+/* The ending's signature */
+.by{margin:.35em 0 0;font:italic 500 clamp(1.1rem,1rem + .6vw,1.6rem)/1.3 var(--display);color:var(--champagne);text-shadow:0 0 6px #050203,0 0 18px #050203}
