@@ -98,7 +98,7 @@ async function entrance(ctx, text) { fresh(); S.mini = false; fx.show('off'); fx
 
 const film = [
   { name: 'name', when: () => !S.name, async run(ctx) { // the film starts only once we know who it is for
-      fresh(); fx.show('off'); look('night', 1.5); fx.look.wake = fx.cur.wake = -9; await ctx.wait(500);
+      fresh(); fx.show('off'); look('night', 1.5); fx.look.wake = fx.cur.wake = -9; await ctx.wait(120);
       const f = el('form', 'ask'), q = put(el('label', 'say on'), "Hey! What's your name? ✨"), i = el('input', 'field'), row = el('div', 'row'), note = el('p', 'note'); i.id = 'name'; q.htmlFor = 'name'; i.maxLength = 40; i.placeholder = 'Enter your name...'; i.autocomplete = 'off'; i.spellcheck = false; i.enterKeyHint = 'done'; i.setAttribute('autocapitalize', 'words'); note.id = 'name-note'; note.setAttribute('role', 'status'); i.setAttribute('aria-describedby', 'name-note');
       const go = el('button', 'act', 'Continue'); go.type = 'submit'; row.append(go); f.append(q, i, row, note); let len = 0; const m = document.createElement('canvas').getContext('2d');
       i.addEventListener('input', () => { note.textContent = ''; const r = i.getBoundingClientRect(); m.font = getComputedStyle(i).font; const [x, y] = fx.toWorld(r.left + r.width / 2 + Math.min(r.width / 2, m.measureText(i.value).width / 2), r.top + r.height * .55); fx.spark(x, y, i.value.length > len ? 9 : 4, { v: .16, vy: .05, life: .9, size: 5 }); len = i.value.length; });
@@ -118,7 +118,7 @@ const film = [
       w.classList.add('out'); clockEl = null; look('clock', 5, { exp: .55, city: .35 }); finalEl = el('div', 'wide'); finalEl.id = 'final'; stage.append(finalEl); while (left() > 0) await ctx.wait(30); S.rang = true; finalEl.remove(); finalEl = null; } },
   { name: 'fireworks', run: grand },
   { name: 'final', async run(ctx) {
-      fresh(); track.complete(); mode('high'); fx.show('sustain'); fx.lanterns(true); look('show', 2, { y: WIDE() ? .13 : .03, beam: .5 }); fx.clearing = true; const n = lines(...TEXT.final.map(t => [t, 'late'])), w = el('div', 'end'), r = el('div', 'row fade'), note = el('p', 'note'); n.classList.add('triple'); note.setAttribute('role', 'status'); const go = btn('Send Someone a Little Happiness ❤️', () => { S.muted = true; musicOn(false); open('gift'); }); go.classList.add('beat'); r.append(go); r.inert = true; w.append(n, r, note); stage.append(w); tell(n.textContent);
+      fresh(); track.complete(); maker().catch(() => { }); mode('high'); fx.show('sustain'); fx.lanterns(true); look('show', 2, { y: WIDE() ? .13 : .03, beam: .5 }); fx.clearing = true; const n = lines(...TEXT.final.map(t => [t, 'late'])), w = el('div', 'end'), r = el('div', 'row fade'), note = el('p', 'note'); n.classList.add('triple'); note.setAttribute('role', 'status'); const go = btn('Send Someone a Little Happiness ❤️', () => { S.muted = true; musicOn(false); open('gift'); }); go.classList.add('beat'); r.append(go); r.inert = true; w.append(n, r, note); stage.append(w); tell(n.textContent);
       for (const s of n.children) { (w._w ||= []).push(fx.word(s, { src: [.5, .3] })); D.after(650, () => s.classList.add('on')); sound.sparkle(); fx.salvo(2); await ctx.wait(1500); }
       await ctx.wait(500); r.inert = false; r.classList.add('on'); S.ended = true; } },
 ];
@@ -184,7 +184,7 @@ const home = () => location.replace(new URL('.', document.baseURI).href);
 // ---- go -----------------------------------------------------------------------------------------
 (async () => {
   fx.snap({ ...LOOK.night, exp: 0, wake: -9 }); if (fx !== noFx) { picturesReady = fx.load().catch(() => { document.body.classList.add('still'); }); fx.start(); } else picturesReady = Promise.resolve();
-  const fonts = Promise.all(['italic 500 60px Fraunces', '500 60px Fraunces', '400 20px Nunito'].map(f => document.fonts.load(f))).catch(() => { }); picturesReady = Promise.all([picturesReady, fonts]); await Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]);
+  const fonts = Promise.all(['italic 500 60px Fraunces', '400 20px Nunito'].map(f => document.fonts.load(f))).catch(() => { }); document.fonts.load('500 60px Fraunces').catch(() => { }); picturesReady = Promise.all([picturesReady, fonts]); await Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]);
   S.wasBefore = !isNew(); S.started = true; track.visit(); document.body.classList.add('ready');
   if (WISH) {
     const key = HASH.match(/^#delete=([A-Za-z0-9_-]{22})$/)?.[1]; if (key) { look('soft', 1); fx.look.wake = fx.cur.wake = 9; S.gift = { hold: true }; (await maker()).removal(WISH, key, stage, home); return; }
