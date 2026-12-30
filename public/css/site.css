@@ -74,7 +74,7 @@ textarea.field{max-width:none;resize:vertical;line-height:1.4;min-height:4.6em}
 #turn{position:fixed;z-index:7;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:1.4em;opacity:0;transition:opacity .6s}#turn.live{opacity:1}#where{min-width:5em;text-align:center;text-shadow:0 0 6px #050203,0 0 14px #050203}
 #letter{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:60px var(--pad) 70px;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility 0s .7s}
 #letter.on{visibility:visible;opacity:1;transition-delay:0s}
-#sheet{--w:min(90vw,calc((100dvh - 140px)*.735),680px);width:var(--w);aspect-ratio:900/1240;padding:calc(var(--w)*.09) calc(var(--w)*.10);background:url(../img/paper.webp) center/100% 100%;color:#34150f;container-type:inline-size;filter:drop-shadow(0 26px 36px rgba(0,0,0,.6));transform:translateY(12dvh) rotate(-3deg) scale(.9);transition:transform 1.2s var(--ease);overflow:hidden auto;scrollbar-width:none;display:grid;align-content:center}
+#sheet{--w:min(90vw,calc((100dvh - 140px)*.735),680px);width:var(--w);aspect-ratio:900/1240;padding:calc(var(--w)*.09) calc(var(--w)*.10);background:url(../img/paper.webp) center/100% 100%;color:#34150f;container-type:inline-size;filter:drop-shadow(0 26px 36px rgba(0,0,0,.6));transform:translateY(12dvh) rotate(-3deg) scale(.9);transition:transform 1.2s var(--ease);display:grid;align-content:center}#sheet.scroll{overflow:hidden auto;scrollbar-width:none;align-content:start}
 #letter.on #sheet{transform:rotate(-.8deg)}
 #msg{margin:0;font:500 var(--ink,6cqw)/1.46 var(--display);font-variation-settings:"opsz" 20;white-space:pre-line;overflow-wrap:anywhere}
 #sign{margin:1em 0 0;font:italic 500 calc(var(--ink,6cqw)*1.05)/1.3 var(--display);text-align:right;overflow-wrap:anywhere}
@@ -163,3 +163,8 @@ body,.note,.field,.act,.bar button,#mini,#where,#clock span{font-feature-setting
 .c-gold{display:block;padding:0 .1em .14em .16em;color:transparent;background:linear-gradient(174deg,#a8711f 12%,#dcae58 30%,#f0d492 41%,#b9822f 53%,#8f5b17 66%,#d6a34b 82%,#a26c20 96%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 .01em 0 rgba(255,250,232,.55)) drop-shadow(0 .018em .02em rgba(84,46,8,.38))}
 .c-line{position:absolute;left:5%;bottom:-.1em;width:92%;height:.17em;overflow:visible}.c-line path{fill:#b9822f}
 .c-star{font:400 .5em/1 var(--text);font-style:normal;margin:.22em 0 0 .02em}
+/* Phones: controls never select or pop a menu on a long press, "Close" keeps a dark strip behind it while the page scrolls, and the smallest screens get a little more room */
+button,.file{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+dialog .close::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(62px + env(safe-area-inset-top));background:linear-gradient(#0e0407 62%,rgba(14,4,7,0));z-index:-1;pointer-events:none}
+@media(max-width:350px){#g-photos{gap:1.5em .9em}#g-photos li{width:43vw}.tools{gap:0}.tools button{min-width:36px}}
+@media(max-height:620px) and (max-aspect-ratio:1/1){#hint{bottom:calc(58px + env(safe-area-inset-bottom))}}
