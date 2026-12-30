@@ -13,3 +13,6 @@ const dnt = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === t
 function send(event, extra = {}) { if (!online || dnt) return; const b = JSON.stringify({ event, device: device(), ...extra }); try { if (navigator.sendBeacon && navigator.sendBeacon('api/track', new Blob([b], { type: 'application/json' }))) return; } catch { } post('track', { event, device: device(), ...extra }); }
 const once = new Set(), first = (k, f) => { if (!once.has(k)) { once.add(k); f(); } };
 export const track = { visit() { send('visit'); }, complete() { first('c', () => send('complete')); }, feature(name) { first(name, () => send('feature', { name })); } };
+// Vercel's own visitor count. A wish link is a secret, so only "/wish" is ever reported, never the link itself.
+export const visitUrl = u => { const x = new URL(u); return x.origin + (x.pathname.startsWith('/wish') ? '/wish' : '/'); };
+if (online && !dnt && !/^(localhost|127\.|\[)/.test(location.hostname)) { window.va = function () { (window.vaq = window.vaq || []).push(arguments); }; window.va('beforeSend', e => ({ ...e, url: visitUrl(e.url) })); const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.append(s); }
