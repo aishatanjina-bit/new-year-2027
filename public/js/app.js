@@ -184,7 +184,7 @@ const home = () => location.replace(new URL('.', document.baseURI).href);
 // ---- go -----------------------------------------------------------------------------------------
 (async () => {
   fx.snap({ ...LOOK.night, exp: 0, wake: -9 }); if (fx !== noFx) { picturesReady = fx.load().catch(() => { document.body.classList.add('still'); }); fx.start(); } else picturesReady = Promise.resolve();
-  const fonts = Promise.all(['italic 500 60px Jost', '500 60px Jost', '400 20px Jost'].map(f => document.fonts.load(f))).catch(() => { }); picturesReady = Promise.all([picturesReady, fonts]); await Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]);
+  const fonts = Promise.all(['italic 500 60px Fraunces', '500 60px Fraunces', '400 20px Nunito'].map(f => document.fonts.load(f))).catch(() => { }); picturesReady = Promise.all([picturesReady, fonts]); await Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]);
   S.wasBefore = !isNew(); S.started = true; track.visit(); document.body.classList.add('ready');
   if (WISH) {
     const key = HASH.match(/^#delete=([A-Za-z0-9_-]{22})$/)?.[1]; if (key) { look('soft', 1); fx.look.wake = fx.cur.wake = 9; S.gift = { hold: true }; (await maker()).removal(WISH, key, stage, home); return; }

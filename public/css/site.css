@@ -1,11 +1,14 @@
-@font-face{font-family:Jost;src:url(../fonts/jost-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Jost;src:url(../fonts/jost-ext.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Jost;src:url(../fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Jost;src:url(../fonts/jost.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-italic-ext.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Nunito;src:url(../fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"La Belle Aurore";src:url(../fonts/la-belle-aurore.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+951-952,U+964-965,U+980-9FE,U+200C-200D,U+25CC}
 @font-face{font-family:Galada;src:url(../fonts/galada-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+951-952,U+964-965,U+980-9FE,U+200C-200D,U+25CC}
 :root{--black:#050203;--burgundy:#5a0f1c;--champagne:#f0d8a8;--gold:#dca855;--white:#fff6e8;--soft:rgba(255,246,232,.78);
-  --display:Jost,"Tiro Bangla",Futura,"Century Gothic",sans-serif;--text:Jost,"Tiro Bangla",Futura,"Century Gothic",sans-serif;--hand:"La Belle Aurore",Galada,"Snell Roundhand",cursive;
+  --display:Fraunces,"Tiro Bangla",Georgia,serif;--text:Nunito,"Tiro Bangla","Segoe UI",sans-serif;--hand:"La Belle Aurore",Galada,"Snell Roundhand",cursive;
   --ease:cubic-bezier(.22,.7,.2,1);--pad:max(18px,env(safe-area-inset-left),env(safe-area-inset-right));--foil:linear-gradient(174deg,#fff6df 8%,#f3d9a0 34%,#c98f3f 60%,#fae6b8 86%)}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;background:var(--black);-webkit-text-size-adjust:100%}
