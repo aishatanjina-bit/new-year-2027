@@ -146,3 +146,5 @@ body,.note,.field,.act,.bar button,#mini,#where,#clock span{font-feature-setting
 @keyframes heartbeat{0%{scale:1;animation-timing-function:cubic-bezier(.3,0,.4,1)}11%{scale:1.035;animation-timing-function:cubic-bezier(.45,0,.55,1)}21%{scale:1.008;animation-timing-function:cubic-bezier(.4,0,.4,1)}34%{scale:1.065;animation-timing-function:cubic-bezier(.4,0,.3,1)}64%,100%{scale:1}}
 @media(prefers-reduced-motion:reduce){.act.beat{animation:none}}
 @media(max-width:560px){.act.beat{font-size:clamp(1.25rem,.95rem + 1.4vw,1.5rem);line-height:1.45;max-width:12em;text-wrap:balance}}
+/* Ready screen: the private delete link is one small word in the corner */
+.undo{position:fixed;right:var(--pad);bottom:max(6px,env(safe-area-inset-bottom));min-height:44px;padding:0 6px;font-size:.88rem;color:var(--soft);z-index:2}

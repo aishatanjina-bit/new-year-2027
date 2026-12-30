@@ -25,7 +25,7 @@ Optional settings in Vercel > Settings > Environment Variables: `ADMIN_TOKEN` (a
 
 ## How wishes are protected
 
-- Every wish has its own random link and a separate private delete key. The database stores only hashes of both. The site no longer shows the delete link to senders; delete links copied earlier still work.
+- Every wish has its own random link and a separate private delete link. The database stores only hashes of both.
 - Row Level Security is on for every table with no public access. The photo bucket is private. Only the server functions, which hold the Supabase secret key, can reach either.
 - Photos are checked on the device and again on the server. Location and camera details are removed.
 - A wish goes live only when every photo has arrived. Pressing the button twice, or trying again after a lost connection, never makes a second wish.
