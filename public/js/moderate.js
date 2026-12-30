@@ -1,0 +1,9 @@
+const $ = id => document.getElementById(id); let key = ''; const el = (t, x) => { const n = document.createElement(t); n.textContent = x; return n; };
+const call = async (method, body) => { const r = await fetch('api/moderate', { method, headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, body: body && JSON.stringify(body) }).catch(() => null); if (!r) throw new Error('No connection. Try again.'); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(r.status === 503 ? 'Supabase is not connected yet. Connect it in Vercel, then redeploy.' : j.error || 'That did not work. Try again.'); return j; };
+async function load() {
+  const s = (await call('GET')).stats, dl = $('stats'); $('desk').hidden = false; $('gate').hidden = true; $('msg').textContent = ''; dl.replaceChildren();
+  const names = { visits: 'Total visits', daily_visitors: 'New visitors, counted per day', repeat_visits: 'Repeat visits on the same day', completed: 'Watched to the end', device_mobile: 'On phones', device_tablet: 'On tablets', device_desktop: 'On computers', feature_gift_created: 'Wishes created', feature_gift_opened: 'Wishes opened', feature_gift_back: 'Passed on to someone else' };
+  for (const k of [...Object.keys(names), ...Object.keys(s).filter(k => k.startsWith('feature_') && !names[k]).sort()]) dl.append(el('dt', names[k] || 'Used: ' + k.slice(8).replace(/_/g, ' ')), el('dd', String(s[k] || 0)));
+}
+$('gate').addEventListener('submit', async e => { e.preventDefault(); key = $('key').value; try { await load(); } catch (x) { $('msg').textContent = x.message; } });
+$('take').addEventListener('submit', async e => { e.preventDefault(); try { await call('POST', { link: $('link').value }); $('link').value = ''; $('msg').textContent = 'The wish and its photos are deleted.'; } catch (x) { $('msg').textContent = x.message; } });
