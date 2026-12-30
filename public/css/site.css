@@ -148,3 +148,5 @@ body,.note,.field,.act,.bar button,#mini,#where,#clock span{font-feature-setting
 @media(max-width:560px){.act.beat{font-size:clamp(1.25rem,.95rem + 1.4vw,1.5rem);line-height:1.45;max-width:12em;text-wrap:balance}}
 /* Ready screen: the private delete link is one small word in the corner */
 .undo{position:fixed;right:var(--pad);bottom:max(6px,env(safe-area-inset-bottom));min-height:44px;padding:0 6px;font-size:.88rem;color:var(--soft);z-index:2}
+/* The card greets the visitor by name */
+#ink span:not(.emo){white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;max-width:86%}#ink b:has(.emo){font-size:9.6cqw;white-space:nowrap}

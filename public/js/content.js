@@ -3,7 +3,7 @@ export const TEXT = {
   entrance: 'Something beautiful is about to happen...',
   greeting: n => [`Hey ${n}!`, 'Ready for a little happiness?'],
   funny: ['New year, same you.', 'Hopefully with better decisions. 😂'],
-  envelope: ['Your 2027 deserves to be', 'AMAZING!'],
+  envelope: n => [`Hey ${n}!\n2027 is`, 'YOUR year! ✨'],
   countdown: ['until midnight in Bangladesh', 'Why wait? 😉'],
   fireworks: ['HAPPY NEW YEAR', '2027!'],
   final: ['More laughter.', 'More adventures.', 'More beautiful moments. ❤️'],
