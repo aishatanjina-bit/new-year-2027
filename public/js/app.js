@@ -118,7 +118,7 @@ const film = [
       w.classList.add('out'); clockEl = null; look('clock', 5, { exp: .55, city: .35 }); finalEl = el('div', 'wide'); finalEl.id = 'final'; stage.append(finalEl); while (left() > 0) await ctx.wait(30); S.rang = true; finalEl.remove(); finalEl = null; } },
   { name: 'fireworks', run: grand },
   { name: 'final', async run(ctx) {
-      fresh(); track.complete(); mode('high'); fx.show('sustain'); fx.lanterns(true); look('show', 2, { y: WIDE() ? .13 : .03, beam: .5 }); fx.clearing = true; const n = lines(...TEXT.final.map(t => [t, 'late'])), w = el('div', 'end'), r = el('div', 'row fade'), note = el('p', 'note'); n.classList.add('triple'); note.setAttribute('role', 'status'); const go = btn('Send Someone a Little Happiness ❤️', () => open('gift')); go.classList.add('beat'); r.append(go); r.inert = true; w.append(n, r, note); stage.append(w); tell(n.textContent);
+      fresh(); track.complete(); mode('high'); fx.show('sustain'); fx.lanterns(true); look('show', 2, { y: WIDE() ? .13 : .03, beam: .5 }); fx.clearing = true; const n = lines(...TEXT.final.map(t => [t, 'late'])), w = el('div', 'end'), r = el('div', 'row fade'), note = el('p', 'note'); n.classList.add('triple'); note.setAttribute('role', 'status'); const go = btn('Send Someone a Little Happiness ❤️', () => { S.muted = true; musicOn(false); open('gift'); }); go.classList.add('beat'); r.append(go); r.inert = true; w.append(n, r, note); stage.append(w); tell(n.textContent);
       for (const s of n.children) { (w._w ||= []).push(fx.word(s, { src: [.5, .3] })); D.after(650, () => s.classList.add('on')); sound.sparkle(); fx.salvo(2); await ctx.wait(1500); }
       await ctx.wait(500); r.inert = false; r.classList.add('on'); S.ended = true; } },
 ];
