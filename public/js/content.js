@@ -3,7 +3,7 @@ export const TEXT = {
   entrance: 'Something beautiful is about to happen...',
   greeting: n => [`Hey ${n}!`, 'Ready for a little happiness?'],
   funny: ['New year, same you.', 'Hopefully with better decisions. 😂'],
-  envelope: n => [`${n},\n2027 is`, 'YOUR year! ✨'],
+  envelope: n => [`${n},`, '2027 is', 'your year!', '✨'],
   countdown: ['until midnight in Bangladesh', 'Why wait? 😉'],
   fireworks: ['HAPPY NEW YEAR', '2027!'],
   final: ['More laughter.', 'More adventures.', 'More beautiful moments. ❤️'],
@@ -15,5 +15,5 @@ export const GIFT = {
 // After someone has made a wish and closed the wish page.
 export const ENDING = {
   thanks: shared => shared ? 'You just made someone smile. ❤️' : "You're about to make someone smile. ❤️",
-  bye: isNew => isNew ? 'Welcome to 2027,' : 'See you in 2027,', by: 'Made with love, KS',
+  bye: isNew => isNew ? 'Welcome to 2027,' : 'See you in 2027,',
 };

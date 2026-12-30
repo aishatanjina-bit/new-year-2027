@@ -65,10 +65,20 @@ const littleSpark = (from, to, T = 1.5) => { const a = fx.toWorld(...from), b = 
 const frames = []; let framesReady = null; const ec = env.querySelector('canvas').getContext('2d');
 const loadEnvelope = () => framesReady ||= Promise.all([...Array(FRAMES).keys()].map(i => { const im = new Image(); im.decoding = 'async'; im.src = `${base}img/env/${String(i).padStart(2, '0')}.webp`; frames[i] = im; return im.decode().catch(() => { frames[i] = null; }); }));
 function drawEnvelope(p) { const f = p * (FRAMES - 1), i = frames[Math.round(f)] || frames.find(Boolean); if (!i) return; ec.clearRect(0, 0, 720, 720); ec.drawImage(i, 0, 0); }
-async function envelope(ctx, [a, b], hold) {
-  await Promise.race([loadEnvelope(), ctx.wait(3500)]); look('soft', 1.6); drawEnvelope(0); $('ink').replaceChildren(); env.className = 'on'; const r = env.querySelector('.fly').getBoundingClientRect(); littleSpark([innerWidth * .5, innerHeight * .12], [r.left + r.width / 2, r.top + r.height * .5], 1.5); sound.whoosh(); await ctx.wait(1650);
+// the visitor's card: a signature, an ornamented line and one large gold phrase
+const SWASH = 'M100 -3C99 4 92 9.6 78 10.4 60 11.3 46 7.6 28 8 17 8.2 8 9.8 0 13.4 8 8.8 17 6.7 28 6.3 46 5.7 60 9.1 77 8.3 89 7.7 97 3.4 100 -3Z';
+const GOLDLINE = 'M1 9.6C22 3.6 52 1.6 78 3.4 86 4 93 5 99 6.8 92 5.9 85 5.3 78 4.9 52 3.4 24 5 1 9.6Z';
+const stroke = (cls, d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 100 14'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('class', cls); p.setAttribute('d', d); s.append(p); return s; };
+function signCard(ink, [name, mid, big, star]) {
+  const n = el('span', 'c-name'), t = el('span', 'c-ink', name), m = el('span', 'c-mid'), y = el('span', 'c-big'), g = el('span', 'c-gold', big); n.append(t, stroke('c-swash', SWASH)); m.append(el('i', 'c-orn'), el('span', '', mid), el('i', 'c-orn r')); const u = el('span', 'c-under'); u.append(g, stroke('c-line', GOLDLINE)); y.append(u, el('span', 'c-star', star)); ink.classList.add('card'); ink.append(n, m, y);
+  let z = 13.5; do { n.style.setProperty('--nm', z + 'cqw'); z -= .5; } while (z > 5.5 && t.offsetWidth > ink.clientWidth * .78); if (t.offsetWidth > ink.clientWidth * .84) n.classList.add('long');
+}
+const cardFonts = n => Promise.all([document.fonts.load('400 40px "Alex Brush"', n), document.fonts.load('italic 800 40px "Card Serif"'), document.fonts.load('italic 500 40px "Card Serif"')]).catch(() => { });
+async function envelope(ctx, words, hold) {
+  const [a, b] = words; if (words.length > 2) cardFonts(a);
+  await Promise.race([loadEnvelope(), ctx.wait(3500)]); look('soft', 1.6); drawEnvelope(0); $('ink').replaceChildren(); $('ink').classList.remove('card'); env.className = 'on'; const r = env.querySelector('.fly').getBoundingClientRect(); littleSpark([innerWidth * .5, innerHeight * .12], [r.left + r.width / 2, r.top + r.height * .5], 1.5); sound.whoosh(); await ctx.wait(1650);
   env.classList.add('glow'); sound.sparkle(); const T = 3000; let popped = false; for (let e = 0; e < T; e += 24) { const p = e / T; drawEnvelope(p); if (p > .26 && !popped) { popped = true; foil.burst(r.left + r.width / 2, r.top + r.height * .42, 80); sound.pop(); sound.chime(93, .12, .1); } await ctx.wait(24); } drawEnvelope(1);
-  const ink = $('ink'); ink.append(put(el('span', ''), a), put(el('b', ''), b)); requestAnimationFrame(() => requestAnimationFrame(() => env.classList.add('read'))); tell(`${a} ${b}`); sound.chime(86, .14, .25); sound.chime(90, .14, .4); sound.chime(98, .14, .55); await ctx.wait(hold); env.classList.add('away'); sound.whoosh(); await ctx.wait(650);
+  const ink = $('ink'); if (words.length > 2) { await Promise.race([cardFonts(a), ctx.wait(1500)]); signCard(ink, words); } else ink.append(put(el('span', ''), a), put(el('b', ''), b)); requestAnimationFrame(() => requestAnimationFrame(() => env.classList.add('read'))); tell(words.join(' ')); sound.chime(86, .14, .25); sound.chime(90, .14, .4); sound.chime(98, .14, .55); await ctx.wait(hold); env.classList.add('away'); sound.whoosh(); await ctx.wait(650);
 }
 
 // ---- countdown ----------------------------------------------------------------------------------
@@ -100,8 +110,8 @@ async function entrance(ctx, text) { fresh(); S.mini = false; fx.show('off'); fx
 const goodbye = { name: 'goodbye', when: () => S.bye, async run(ctx) {
   S.bye = false; fresh(); mode('high'); fx.show('off'); fx.lanterns(false); look('show', 2.4, { y: WIDE() ? .13 : .03, beam: 0 }); S.at = [.5, .4]; await ctx.wait(500); fx.lanterns(true);
   await say(ctx, ENDING.thanks(made?.shared), 2500, [.5, .3]); clear(); fx.launch({ type: 'kamuro', x: 0, y: .62, size: 1.45, rise: 1.1, whistle: true, colors: ['white', 'gold'], free: true }); await ctx.wait(1200);
-  const n = lines([ENDING.bye(isNew()), 'sub'], [S.gift ? S.gift.to : S.name, 'gold big2']), by = el('p', 'by fade', ENDING.by), r = el('div', 'row fade'), w = el('div', 'end'); r.append(btn('Send a Wish to Someone Else', () => open('gift', made?.shared), 'act quiet')); r.inert = true; w.append(n, by, r); stage.append(w); wake(n, [.5, .62]); tell(`${n.firstChild.textContent} ${n.lastChild.textContent}. ${ENDING.by}`); sound.sparkle();
-  await ctx.wait(1500); by.classList.add('on'); fx.launch({ type: 'chrys', x: -.7, y: .5, size: .7, colors: ['champagne', 'gold'], free: true }); fx.launch({ type: 'chrys', x: .72, y: .54, size: .7, delay: .3, colors: ['gold', 'ember'], free: true });
+  const n = lines([ENDING.bye(isNew()), 'sub'], [S.gift ? S.gift.to : S.name, 'gold big2']), r = el('div', 'row fade'), w = el('div', 'end'); r.append(btn('Send a Wish to Someone Else', () => open('gift', made?.shared), 'act quiet')); r.inert = true; w.append(n, r); stage.append(w); wake(n, [.5, .62]); tell(`${n.firstChild.textContent} ${n.lastChild.textContent}`); sound.sparkle();
+  await ctx.wait(1500); fx.launch({ type: 'chrys', x: -.7, y: .5, size: .7, colors: ['champagne', 'gold'], free: true }); fx.launch({ type: 'chrys', x: .72, y: .54, size: .7, delay: .3, colors: ['gold', 'ember'], free: true });
   await ctx.wait(1600); r.inert = false; r.classList.add('on'); S.ended = true; } };
 const film = [
   { name: 'name', when: () => !S.name, async run(ctx) { // the film starts only once we know who it is for
