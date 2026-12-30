@@ -65,7 +65,7 @@ textarea.field{max-width:none;resize:vertical;line-height:1.4;min-height:4.6em}
 #env .fly{opacity:0;translate:0 46dvh;scale:.7}#env.away .fly{opacity:0;translate:0 -34dvh;scale:1.12;transition:opacity .5s ease,translate .7s cubic-bezier(.6,0,.9,.4),scale .7s}#env.away .halo{opacity:0;transition:opacity .5s}
 @keyframes float{50%{transform:translateY(-1.6%) rotate(.8deg)}}
 #ink{position:absolute;left:7.9%;top:24.2%;width:84%;height:58%;margin:0;display:grid;align-content:center;justify-items:center;gap:.1em;text-align:center;color:#5a0f1c;font:italic 500 6.1cqw/1.1 var(--display);opacity:0;-webkit-mask:linear-gradient(105deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat;mask:linear-gradient(105deg,#000 40%,transparent 60%) 100% 0/300% 100% no-repeat}
-#ink b{font:600 13.4cqw/1 var(--display);letter-spacing:-.03em;background:linear-gradient(172deg,#8a5514 6%,#d29a3f 30%,#7c4a10 52%,#c48a34 74%,#6d3f0c);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .08em}
+#ink b{font:600 13.4cqw/1 var(--display);letter-spacing:-.03em;background:linear-gradient(172deg,#8a5514 6%,#d29a3f 30%,#7c4a10 52%,#c48a34 74%,#6d3f0c);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em .24em;margin-bottom:-.16em}
 #env.read #ink{opacity:1;-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.4s cubic-bezier(.4,.1,.3,1),mask-position 1.4s cubic-bezier(.4,.1,.3,1)}
 
 /* Album and message */
